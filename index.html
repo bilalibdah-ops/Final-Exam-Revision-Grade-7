@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراجعة التربية الإسلامية - الصف السابع</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+        /* --- المتغيرات والتصميم الأساسي --- */
+        :root {
+            --primary: #00796B;
+            --primary-dark: #004D40;
+            --secondary: #FFB300;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --success: #38A169;
+            --danger: #E53E3E;
+            --border-radius: 20px;
+            --transition: all 0.3s ease;
+            --font-size-base: 18px;
+            
+            /* ألوان الدروس */
+            --lesson1: #FF6B6B;
+            --lesson2: #4ECDC4;
+            --lesson3: #45B7D1;
+            --lesson4: #9B59B6;
+        }
+
+        [data-theme="dark"] {
+            --primary: #4DB6AC;
+            --primary-dark: #80CBC4;
+            --secondary: #FFCA28;
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+            --text-main: #e2e8f0;
+            --text-muted: #a0aec0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- الهيدر وأدوات التحكم --- */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover, .icon-btn:active {
+            background: var(--primary);
+            color: var(--card-bg);
+        }
+
+        /* --- الحاويات الرئيسية --- */
+        main {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- الأزرار الأساسية --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover, .btn:active {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        /* --- صفحة البداية (مُحسنة ومُبدعة) --- */
+        .intro-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تصميم جمالي في الخلفية */
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,121,107,0.03) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-name {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-title {
+            color: var(--primary);
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            color: var(--secondary);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .info-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .info-badge {
+            background: rgba(0, 121, 107, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 1px solid rgba(0, 121, 107, 0.2);
+        }
+
+        /* تمييز الدروس في صفحة البداية */
+        .intro-lessons-container {
+            margin: 2.5rem 0;
+        }
+
+        .intro-lessons-title {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .lessons-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .lesson-tag {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+        }
+
+        .tag-1 { background-color: var(--lesson1); }
+        .tag-2 { background-color: var(--lesson2); color: #000; }
+        .tag-3 { background-color: var(--lesson3); }
+        .tag-4 { background-color: var(--lesson4); }
+
+        .authors-note {
+            background: rgba(255, 179, 0, 0.1);
+            border-right: 4px solid var(--secondary);
+            padding: 1.2rem;
+            margin: 2rem auto;
+            text-align: right;
+            border-radius: 8px;
+            max-width: 600px;
+        }
+
+        .start-btn {
+            font-size: 1.4rem;
+            padding: 15px 40px;
+            max-width: 300px;
+            box-shadow: 0 8px 20px rgba(0,121,107,0.3);
+        }
+
+        /* --- صفحة الدروس (مُحسنة) --- */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .lessons-grid { grid-template-columns: 1fr 1fr; }
+            .btn { width: auto; }
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lesson-card-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+
+        .lesson-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.03);
+            align-self: center;
+        }
+
+        .lesson-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        /* --- شريط التقدم --- */
+        .progress-container {
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            height: 12px;
+            width: 100%;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- صفحة الأسئلة --- */
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0,121,107,0.3);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .question-text {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            line-height: 1.5;
+        }
+
+        [data-theme="dark"] .question-text { color: var(--primary); }
+
+        .encouragement {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.03);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* --- التركيز على الإجابة (مُحسنة بوضوح) --- */
+        .answer-box {
+            display: none;
+            background: #FFFAF0; /* لون أصفر فاتح جداً لجذب الانتباه */
+            border: 3px solid var(--secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(255, 179, 0, 0.15);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="dark"] .answer-box {
+            background: #2D3748;
+            border-color: var(--secondary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .answer-box.visible {
+            display: block;
+        }
+
+        .answer-title {
+            color: var(--secondary);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        [data-theme="dark"] .answer-title { color: var(--secondary); }
+
+        .answer-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1A202C; /* نص داكن ليكون واضحاً دائماً في الوضع الفاتح */
+            line-height: 1.8;
+        }
+
+        [data-theme="dark"] .answer-text { color: #F7FAFC; }
+
+        /* --- أزرار التقييم (مصغرة) --- */
+        .question-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .btn-small {
+            padding: 8px 18px;
+            font-size: 0.95rem;
+            border-radius: 20px;
+            width: auto;
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        .btn-warning {
+            background-color: #ED8936;
+            color: #fff;
+            border: 1px solid #ED8936;
+        }
+
+        /* --- أزرار التنقل السفلية --- */
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        /* تمييز زر العودة للدروس */
+        .btn-return-lessons {
+            background: linear-gradient(135deg, var(--secondary), #FF8F00);
+            color: #000;
+            border: none;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(255, 179, 0, 0.4);
+            padding: 12px 30px;
+        }
+
+        .btn-return-lessons:hover {
+            background: linear-gradient(135deg, #FF8F00, #FF6F00);
+            color: #fff;
+        }
+
+        /* --- الإشعارات --- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--text-main);
+            color: var(--card-bg);
+            padding: 12px 25px;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+            z-index: 1000;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- صفحة الملخص --- */
+        .summary-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.03);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر وأدوات التحكم -->
+    <header>
+        <div style="font-weight: 800; color: var(--primary); font-size: 1.2rem;">مراجعة التربية الإسلامية</div>
+        <div class="controls">
+            <button class="icon-btn" onclick="toggleTheme()" title="الوضع الليلي">🌙</button>
+            <button class="icon-btn" onclick="changeFontSize(1)" title="تكبير الخط">A+</button>
+            <button class="icon-btn" onclick="changeFontSize(-1)" title="تصغير الخط">A-</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. صفحة البداية -->
+        <section id="view-intro" class="view-section active">
+            <div class="intro-card">
+                <div class="intro-content">
+                    <div class="school-name">مدارس أدنوك أبو ظبي</div>
+                    <h1 class="main-title">مراجعة التربية الإسلامية</h1>
+                    <h2 class="sub-title">اختبار نهاية الفصل الدراسي الثالث</h2>
+                    
+                    <div class="info-badges">
+                        <span class="info-badge">المادة: التربية الإسلامية</span>
+                        <span class="info-badge">الصف: السابع</span>
+                    </div>
+
+                    <div class="intro-lessons-container">
+                        <div class="intro-lessons-title">الدروس المشمولة في المراجعة:</div>
+                        <div class="lessons-tags">
+                            <span class="lesson-tag tag-1">كفالة اليتيم</span>
+                            <span class="lesson-tag tag-2">حكم المد المتصل</span>
+                            <span class="lesson-tag tag-3">صلاة التطوع – الضحى</span>
+                            <span class="lesson-tag tag-4">التواضع</span>
+                        </div>
+                    </div>
+
+                    <div class="authors-note">
+                        <p style="margin-bottom: 8px;"><strong>إعداد:</strong> الدكتور بلال عبد الرحمن إبداح والأستاذة جديس خصاونة</p>
+                        <p style="color: var(--danger); font-weight: bold; font-size: 0.95rem;">
+                            ⚠️ ملاحظة مهمة: هذه المراجعة لا تغني عن دراسة الدروس من الكتاب والملفات المرفقة في التيمز.
+                        </p>
+                    </div>
+
+                    <button class="btn start-btn" onclick="app.showView('lessons')">🚀 ابدأ المراجعة الآن</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. صفحة اختيار الدرس -->
+        <section id="view-lessons" class="view-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="color: var(--primary); font-size: 1.8rem;">اختر الدرس:</h2>
+                <button class="btn btn-secondary" style="width: auto; padding: 8px 20px;" onclick="app.showView('summary')">📊 تقدمي</button>
+            </div>
+            
+            <div class="progress-container" style="margin-bottom: 2rem;" title="التقدم العام">
+                <div id="global-progress" class="progress-bar" style="background-color: var(--primary);"></div>
+            </div>
+
+            <div class="lessons-grid" id="lessons-container">
+                <!-- سيتم تعبئة الدروس عبر جافاسكريبت -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn btn-secondary" style="max-width: 200px;" onclick="app.showView('intro')">العودة للبداية</button>
+            </div>
+        </section>
+
+        <!-- 3. صفحة عرض الأسئلة -->
+        <section id="view-question" class="view-section">
+            <div class="question-header">
+                <h3 id="q-lesson-title" style="color: var(--primary); font-weight: 800; font-size: 1.3rem;">اسم الدرس</h3>
+                <span id="q-counter" class="info-badge" style="margin:0; background: var(--primary); color:#fff; border:none;">1 / 10</span>
+            </div>
+
+            <div class="progress-container" style="margin-bottom: 1.5rem; height: 8px;">
+                <div id="lesson-progress" class="progress-bar" style="background-color: var(--secondary);"></div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="app.setFilter('all')">جميع الأسئلة</button>
+                <button class="filter-btn" onclick="app.setFilter('reviewed')">تمت مراجعتها</button>
+                <button class="filter-btn" onclick="app.setFilter('needsReview')">تحتاج مراجعة</button>
+            </div>
+
+            <div class="question-card">
+                <div id="encouragement-msg" class="encouragement">أجب في ذهنك أولًا، ثم اضغط لعرض الإجابة النموذجية.</div>
+                
+                <div id="q-text" class="question-text">نص السؤال يظهر هنا؟</div>
+                
+                <button id="btn-toggle-answer" class="btn" style="max-width: 300px; font-size: 1.3rem; padding: 15px;" onclick="app.toggleAnswer()">👁️ عرض الإجابة النموذجية</button>
+                
+                <div id="a-box" class="answer-box">
+                    <div class="answer-title">الإجابة النموذجية</div>
+                    <div id="a-text" class="answer-text">نص الإجابة يظهر هنا.</div>
+                </div>
+
+                <div class="question-actions" id="action-buttons" style="display: none;">
+                    <button id="btn-mark-reviewed" class="btn btn-secondary btn-small" onclick="app.markCurrent('reviewed')">✅ تمت المراجعة</button>
+                    <button id="btn-mark-needs-review" class="btn btn-warning btn-small" onclick="app.markCurrent('needsReview')">📌 أحتاج مراجعته لاحقاً</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" style="width: 100px;" onclick="app.prevQuestion()">السابق</button>
+                <button class="btn btn-return-lessons" onclick="app.showView('lessons')">العودة إلى دروس الاختبار</button>
+                <button class="btn btn-secondary" style="width: 100px;" onclick="app.nextQuestion()">التالي</button>
+            </div>
+        </section>
+
+        <!-- 4. صفحة ملخص المراجعة -->
+        <section id="view-summary" class="view-section">
+            <div class="intro-card">
+                <h1 style="color: var(--primary); font-size: 2.5rem; margin-bottom: 1rem;">ملخص إنجازك</h1>
+                
+                <div class="summary-stats">
+                    <div class="stat-box">
+                        <div id="stat-reviewed" class="stat-number">0</div>
+                        <div style="font-weight: bold; color: var(--text-muted);">سؤال تمت مراجعته</div>
+                    </div>
+                    <div class="stat-box">
+                        <div id="stat-needs-review" class="stat-number" style="color: #ED8936;">0</div>
+                        <div style="font-weight: bold; color: var(--text-muted);">سؤال يحتاج مراجعة</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 2rem;">
+                    <button class="btn btn-return-lessons" style="max-width: 300px;" onclick="app.showView('lessons')">العودة إلى دروس الاختبار</button>
+                    <button class="btn btn-danger" style="max-width: 300px; background: transparent; border: 2px solid var(--danger); color: var(--danger);" onclick="app.resetProgress()">🔄 إعادة ضبط تقدمي والبدء من جديد</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- رسالة منبثقة (Toast) -->
+    <div id="toast" class="toast">تم الحفظ!</div>
+
+    <!-- الكود البرمجي -->
+    <script>
+        // --- 1. قاعدة البيانات (الأسئلة، الإجابات، الألوان، والأيقونات) ---
+        const lessonsData = [
+            {
+                id: 1,
+                title: "كفالة اليتيم – حديث شريف",
+                color: "var(--lesson1)",
+                icon: "🤝",
+                questions: [
+                    { q: "اكتب الحديث الشريف الوارد في درس كفالة اليتيم.", a: 'قال رسول الله ﷺ: "أنا وكافل اليتيم في الجنّة هكذا، وأشار بالسّبّابة والوسطى وفرّج بينهما شيئًا".' },
+                    { q: "ما معنى اليتيم؟", a: "اليتيم هو من مات أبوه وهو صغير." },
+                    { q: "ما معنى كافل اليتيم؟", a: "هو من يقوم بشؤون اليتيم؛ فينفق عليه ويربّيه." },
+                    { q: "ما معنى السّبابة؟", a: "الأصبع الثانية." },
+                    { q: "ما معنى الوسطى؟", a: "الأصبع الثالثة." },
+                    { q: "بيّن فضل كفالة اليتيم كما ورد في الحديث الشريف.", a: "يجزيه الله تعالى بالجنة، ويكون في مكان قريب من منزلة النبي ﷺ في الجنة." },
+                    { q: "عدّد أهم مجالات كفالة اليتيم.", a: "الإطعام، التعليم والتربية على الأخلاق الفاضلة، الرعاية الصحية، الإنفاق العام، إظهار المشاعر والمحبة." },
+                    { q: "علّل: أوصى الله تعالى ورسوله ﷺ باليتيم.", a: "لأنه يحتاج إلى من يرعاه ويقوم على شؤونه ويعوّضه عن حنان من فقده، فاليتيم لا يستطيع الاهتمام بنفسه." },
+                    { q: "بيّن آثار وفوائد كفالة اليتيم على حياة اليتيم.", a: "يكون عضوًا صالحًا في المجتمع، وينشأ وهو يحب الناس من حوله." },
+                    { q: "بيّن آثار وفوائد كفالة اليتيم على المجتمع.", a: "سبب لنزول رحمة الله بالناس، ويستفيد المجتمع من كون اليتيم عضوًا فاعلًا وصالحًا فيه، والإحسان إلى اليتيم سبب لتخلص القلب من القسوة." },
+                    { q: 'إلى ماذا يشير قوله تعالى في سورة الضحى: "أَلَمْ يَجِدْكَ يَتِيمًا فَآوَى"؟', a: "يشير إلى أن النبي ﷺ وُلد ونشأ يتيمًا، فسخّر الله تعالى له عمه أبا طالب لرعايته وتربيته." },
+                    { q: "اذكر أهم المؤسسات التي ترعى اليتيم في دولة الإمارات العربية المتحدة.", a: "دار زايد للرعاية الأسرية، ومؤسسة الهلال الأحمر." }
+                ]
+            },
+            {
+                id: 2,
+                title: "حكم المد المتصل",
+                color: "var(--lesson2)",
+                icon: "📖",
+                questions: [
+                    { q: "ما حروف المد؟", a: "حروف المد هي: الألف، والواو، والياء." },
+                    { q: "ما قاعدة المد المتصل؟", a: "إذا جاءت همزة بعد أي حرف من حروف المد الساكنة في نفس الكلمة، يكون المد مدًا متصلًا." },
+                    { q: "أعط مثالًا على المد المتصل مع الألف.", a: "جاء، السماء، الترائب." },
+                    { q: "أعط مثالًا على المد المتصل مع الواو.", a: "سوء، تبوء." },
+                    { q: "أعط مثالًا على المد المتصل مع الياء.", a: "سيئت، هنيئًا." },
+                    { q: 'حدّد موضع المد المتصل في قوله تعالى: "ذَلِكَ فَضْلُ اللَّهِ يُؤْتِيهِ مَن يَشَاءُ".', a: "يشاء." },
+                    { q: 'حدّد موضع المد المتصل في قوله تعالى: "وَيَبْسُطُوا إِلَيْكُمْ أَيْدِيَهُمْ وَأَلْسِنَتَهُم بِالسُّوءِ".', a: "السوء." },
+                    { q: 'حدّد موضع المد المتصل في قوله تعالى: "وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ".', a: "جيء." },
+                    { q: 'حدّد موضع المد المتصل في قوله تعالى: "وَلَمَّا جَاءَتْ رُسُلُنَا لُوطًا".', a: "جاءت." },
+                    { q: 'حدّد موضع المد المتصل في قوله تعالى: "أَفَمَن كَانَ عَلَى بَيِّنَةٍ مِّن رَّبِّهِ كَمَن زُيِّنَ لَهُ سُوءُ عَمَلِهِ".', a: "سوء." }
+                ]
+            },
+            {
+                id: 3,
+                title: "صلاة التطوع – الضحى",
+                color: "var(--lesson3)",
+                icon: "🕌",
+                questions: [
+                    { q: "بيّن المقصود بصلاة التطوع.", a: "صلاة التطوع هي الصلوات التي يؤديها المسلم غير الفريضة، وقد شرعها الله تعالى لتكمل الفرائض وتجبر النقص الذي قد يقع فيها." },
+                    { q: "وضّح الحكمة من وجود العبادات التطوعية في الإسلام.", a: "جبر النقص الذي قد يقع في أداء العبادات المفروضة، ونيل الأجر والثواب، والتقرب إلى الله تعالى." },
+                    { q: "ما فضل صلاة التطوع كما ورد في الأحاديث النبوية الشريفة؟", a: 'ورد عن النبي ﷺ أنه قال: "عليك بكثرة السجود، فإنك لن تسجد لله سجدة إلا رفعك الله بها درجة، وحط عنك بها خطيئة". كما أن كثرة السجود سبب في مرافقة النبي ﷺ في الجنة.' },
+                    { q: "بيّن فضل صلاة الضحى.", a: "صلاة الضحى تعدل صدقة عن كل سلامى، أي مفصل، في جسم الإنسان، وهي صلاة الأوابين، ومن حافظ عليها دلّ على رجوعه إلى الله وذكره له في وقت الانشغال والعمل." },
+                    { q: "لماذا سُميت صلاة الضحى بصلاة الأوابين؟", a: "لأنها تؤدى في وقت انشغال الناس بأعمالهم، ومن يذكرها ويصليها فهو أوّاب، أي كثير الرجوع إلى الله." },
+                    { q: "حدّد وقت صلاة الضحى وعدد ركعاتها.", a: "يبدأ وقت صلاة الضحى بعد ارتفاع الشمس بربع ساعة إلى قبيل أذان الظهر. أقلها ركعتان، وأكثرها اثنتا عشرة ركعة، وأفضلها ثماني ركعات." }
+                ]
+            },
+            {
+                id: 4,
+                title: "التواضع",
+                color: "var(--lesson4)",
+                icon: "🌱",
+                questions: [
+                    { q: "عرّف مفهوم التواضع.", a: "التواضع هو عدم التكبر أو التعالي على الناس، أو التفاخر بالعلم أو الجاه، وخدمة الناس والتعامل معهم باحترام والتعاون معهم رغم علو المكانة الاجتماعية أو العلمية أو الثقافية." },
+                    { q: "ما الكلمة المضادة للتواضع؟", a: "التكبر، التعالي، الغرور." },
+                    { q: "عدّد خمسًا من مظاهر التواضع.", a: "القصد والاعتدال في المشي، خفض الصوت عند الحديث، مخاطبة الناس دون استعلاء، إفشاء السلام، مجالسة الفقراء، تلبية دعوات الولائم، التبسم في وجوه الآخرين، عدم التفاخر بالقدرات الشخصية أو المالية." },
+                    { q: "كيف تكون متواضعًا مع المعلم؟", a: "أحترم علمه، وأستمع لشرحه، وأستجيب لنصائحه، وأشكره على جهوده." },
+                    { q: "كيف تكون متواضعًا مع الإخوان الصغار؟", a: "أتعامل معهم باحترام، وأعطف عليهم، وأتفهم حاجاتهم، وأدخل عليهم الفرح والسرور." },
+                    { q: "كيف تكون متواضعًا مع عمال النظافة؟", a: "أسلم عليهم، وأقدر عملهم، وأحافظ على النظافة في البيت والمدرسة والشارع والسوق." },
+                    { q: "بيّن أهم فوائد التواضع.", a: "التواضع من أسباب دخول الجنة، وهو سبيل إلى الرفعة والمنزلة العالية عند الله تعالى، ويطهر النفس البشرية من الحقد والحسد، ويؤلف بين قلوب الناس، فالمتواضع يحبه الناس ويألفونه." },
+                    { q: 'ما التوجيه النبوي في قوله ﷺ: "وما تواضع أحد لله إلا رفعه الله"؟', a: "أن التواضع سبيل إلى الرفعة والمنزلة العالية عند الله تعالى." },
+                    { q: "بيّن رأيك في التصرف الآتي مع السبب: امتنعت موظفة عن حضور دورة علمية في مجال تخصصها لأنها تحمل شهادة عليا.", a: "هذا تكبر؛ لأن الإنسان مهما بلغ من الشهادات يبقى بحاجة إلى العلم." },
+                    { q: "بيّن رأيك في التصرف الآتي مع السبب: طالب يتفاخر أمام زملائه بأنه يشتري ملابس باهظة الثمن.", a: "تصرف غير لائق؛ لأنه يضر بسمعته واحترامه، وقد يثير الحقد في نفوس الآخرين." },
+                    { q: "علّل: شعب دولة الإمارات العربية المتحدة من أسعد شعوب العالم.", a: "لأننا نعيش في ظل قيادة حكيمة تتمثل خلق التواضع في كل مجالات الحياة، ومع جميع الناس." },
+                    { q: "بيّن الوسائل التي تعين على التواضع.", a: "أن يتذكر العبد أن الكبرياء صفة لله تعالى لا للبشر، وأن تقوى الله تبعث على التواضع، وأن يتذكر الإنسان أنه خلق من تراب وأن مرده إلى الله، وأن ما عنده من علم أو مال نعمة من الله، وأن يتدارس سيرة الرسول ﷺ وصحابته والصالحين، وأن يحرص على مخالطة الناس واحترامهم." }
+                ]
+            }
+        ];
+
+        // --- 2. إدارة الحالة وحفظ البيانات ---
+        const STORAGE_KEY = 'islamic_review_adnoc_grade7_v2';
+        
+        let userData = {
+            reviewed: [],       
+            needsReview: [],    
+            theme: 'light',
+            fontSizeBase: 18
+        };
+
+        const appState = {
+            currentLessonId: null,
+            activeQuestionsIndices: [], 
+            currentQIndex: 0,
+            filter: 'all', 
+            totalQuestionsCount: lessonsData.reduce((sum, lesson) => sum + lesson.questions.length, 0)
+        };
+
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                userData = { ...userData, ...JSON.parse(saved) };
+            }
+            applyTheme(userData.theme);
+            document.documentElement.style.setProperty('--font-size-base', userData.fontSizeBase + 'px');
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+            updateGlobalProgress();
+        }
+
+        // --- 3. الوظائف وتحديث الواجهة ---
+        const app = {
+            showView: function(viewId) {
+                document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+                document.getElementById(`view-${viewId}`).classList.add('active');
+                
+                if (viewId === 'lessons') this.renderLessons();
+                if (viewId === 'summary') this.renderSummary();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            renderLessons: function() {
+                const container = document.getElementById('lessons-container');
+                container.innerHTML = '';
+                
+                lessonsData.forEach(lesson => {
+                    const totalQ = lesson.questions.length;
+                    const reviewedInLesson = userData.reviewed.filter(id => id.startsWith(lesson.id + '_')).length;
+                    const progressPercent = (reviewedInLesson / totalQ) * 100;
+
+                    const card = document.createElement('div');
+                    card.className = 'lesson-card';
+                    card.onclick = () => this.startLesson(lesson.id);
+                    card.innerHTML = `
+                        <div class="lesson-card-top-bar" style="background-color: ${lesson.color};"></div>
+                        <div class="lesson-icon" style="color: ${lesson.color}; text-shadow: 0 4px 10px rgba(0,0,0,0.1);">${lesson.icon}</div>
+                        <div class="lesson-title">${lesson.title}</div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--text-muted); font-weight: bold; margin-top: auto;">
+                            <span>الأسئلة: ${totalQ}</span>
+                            <span>أُنجز: ${reviewedInLesson}</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${progressPercent}%; background-color: ${lesson.color};"></div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                updateGlobalProgress();
+            },
+
+            startLesson: function(lessonId) {
+                appState.currentLessonId = lessonId;
+                this.setFilter('all'); 
+                this.showView('question');
+            },
+
+            setFilter: function(filterType) {
+                appState.filter = filterType;
+                
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                event && event.target ? event.target.classList.add('active') : document.querySelector('.filter-btn').classList.add('active');
+
+                const lesson = lessonsData.find(l => l.id === appState.currentLessonId);
+                appState.activeQuestionsIndices = [];
+
+                lesson.questions.forEach((q, idx) => {
+                    const qKey = `${lesson.id}_${idx}`;
+                    if (filterType === 'all') {
+                        appState.activeQuestionsIndices.push(idx);
+                    } else if (filterType === 'reviewed' && userData.reviewed.includes(qKey)) {
+                        appState.activeQuestionsIndices.push(idx);
+                    } else if (filterType === 'needsReview' && userData.needsReview.includes(qKey)) {
+                        appState.activeQuestionsIndices.push(idx);
+                    }
+                });
+
+                if (appState.activeQuestionsIndices.length === 0) {
+                    showToast("لا توجد أسئلة في هذا التصنيف حالياً");
+                    if(filterType !== 'all') this.setFilter('all');
+                    return;
+                }
+
+                appState.currentQIndex = 0;
+                this.renderQuestion();
+            },
+
+            renderQuestion: function() {
+                const lesson = lessonsData.find(l => l.id === appState.currentLessonId);
+                const actualQIndex = appState.activeQuestionsIndices[appState.currentQIndex];
+                const qData = lesson.questions[actualQIndex];
+                const qKey = `${lesson.id}_${actualQIndex}`;
+
+                document.getElementById('q-lesson-title').innerText = `${lesson.icon} ${lesson.title}`;
+                document.getElementById('q-counter').innerText = `${appState.currentQIndex + 1} / ${appState.activeQuestionsIndices.length}`;
+                document.getElementById('q-text').innerText = qData.q;
+                document.getElementById('a-text').innerText = qData.a;
+                
+                const aBox = document.getElementById('a-box');
+                const btnToggle = document.getElementById('btn-toggle-answer');
+                const actions = document.getElementById('action-buttons');
+                
+                aBox.classList.remove('visible');
+                btnToggle.innerHTML = "👁️ عرض الإجابة النموذجية";
+                btnToggle.style.display = "block";
+                actions.style.display = "none";
+
+                const msgs = ["تأمل السؤال جيداً قبل كشف الإجابة..", "حاول صياغة الإجابة بصوتك أولاً..", "استرجع ما حفظته ودرسته..", "الإجابة في ذهنك، ركز قليلاً!"];
+                document.getElementById('encouragement-msg').innerText = msgs[Math.floor(Math.random() * msgs.length)];
+
+                const btnRev = document.getElementById('btn-mark-reviewed');
+                const btnNeeds = document.getElementById('btn-mark-needs-review');
+                
+                btnRev.className = userData.reviewed.includes(qKey) ? 'btn btn-secondary btn-small' : 'btn btn-secondary btn-small';
+                btnRev.innerHTML = userData.reviewed.includes(qKey) ? '✅ مراجعة تامة' : '☑️ تمت المراجعة';
+                if(userData.reviewed.includes(qKey)) { btnRev.style.backgroundColor = "var(--success)"; btnRev.style.color = "#fff"; btnRev.style.borderColor = "var(--success)"; }
+                else { btnRev.style.backgroundColor = ""; btnRev.style.color = ""; btnRev.style.borderColor = ""; }
+                
+                btnNeeds.innerHTML = userData.needsReview.includes(qKey) ? '📌 مثبت للمراجعة' : '📌 أحتاج مراجعته لاحقاً';
+
+                const totalQ = lesson.questions.length;
+                const reviewedInLesson = userData.reviewed.filter(id => id.startsWith(lesson.id + '_')).length;
+                document.getElementById('lesson-progress').style.width = `${(reviewedInLesson / totalQ) * 100}%`;
+                document.getElementById('lesson-progress').style.backgroundColor = lesson.color;
+            },
+
+            toggleAnswer: function() {
+                const aBox = document.getElementById('a-box');
+                const btnToggle = document.getElementById('btn-toggle-answer');
+                const actions = document.getElementById('action-buttons');
+
+                if (aBox.classList.contains('visible')) {
+                    aBox.classList.remove('visible');
+                    btnToggle.innerHTML = "👁️ عرض الإجابة النموذجية";
+                    actions.style.display = "none";
+                } else {
+                    aBox.classList.add('visible');
+                    btnToggle.innerHTML = "🙈 إخفاء الإجابة";
+                    actions.style.display = "flex";
+                    document.getElementById('encouragement-msg').innerText = "💡 ممتاز! اقرأ الإجابة بتركيز ثم قيّم حفظك من الأسفل.";
+                }
+            },
+
+            nextQuestion: function() {
+                if (appState.currentQIndex < appState.activeQuestionsIndices.length - 1) {
+                    appState.currentQIndex++;
+                    this.renderQuestion();
+                } else {
+                    showToast("وصلت لنهاية الأسئلة في هذا القسم 👏");
+                }
+            },
+
+            prevQuestion: function() {
+                if (appState.currentQIndex > 0) {
+                    appState.currentQIndex--;
+                    this.renderQuestion();
+                }
+            },
+
+            markCurrent: function(type) {
+                const actualQIndex = appState.activeQuestionsIndices[appState.currentQIndex];
+                const qKey = `${appState.currentLessonId}_${actualQIndex}`;
+                
+                if (type === 'reviewed') {
+                    if (!userData.reviewed.includes(qKey)) userData.reviewed.push(qKey);
+                    userData.needsReview = userData.needsReview.filter(id => id !== qKey);
+                    showToast("✅ تم الحفظ كمكتمل");
+                } else {
+                    if (!userData.needsReview.includes(qKey)) userData.needsReview.push(qKey);
+                    userData.reviewed = userData.reviewed.filter(id => id !== qKey);
+                    showToast("📌 تم التثبيت للمراجعة لاحقاً");
+                }
+                
+                saveData();
+                this.renderQuestion(); 
+                
+                setTimeout(() => {
+                    if(appState.currentQIndex < appState.activeQuestionsIndices.length - 1) {
+                         this.nextQuestion();
+                    }
+                }, 800);
+            },
+
+            renderSummary: function() {
+                document.getElementById('stat-reviewed').innerText = userData.reviewed.length;
+                document.getElementById('stat-needs-review').innerText = userData.needsReview.length;
+            },
+
+            resetProgress: function() {
+                if(confirm("هل أنت متأكد أنك تريد حذف جميع إنجازاتك والبدء من جديد؟")) {
+                    userData.reviewed = [];
+                    userData.needsReview = [];
+                    saveData();
+                    showToast("تمت إعادة الضبط بنجاح");
+                    this.showView('intro');
+                }
+            }
+        };
+
+        // --- 4. إعدادات المظهر ---
+        function toggleTheme() {
+            userData.theme = userData.theme === 'light' ? 'dark' : 'light';
+            applyTheme(userData.theme);
+            saveData();
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+        }
+
+        function changeFontSize(step) {
+            let newSize = userData.fontSizeBase + (step * 2);
+            if(newSize >= 14 && newSize <= 28) {
+                userData.fontSizeBase = newSize;
+                document.documentElement.style.setProperty('--font-size-base', newSize + 'px');
+                saveData();
+            }
+        }
+
+        function updateGlobalProgress() {
+            const total = appState.totalQuestionsCount;
+            const done = userData.reviewed.length;
+            const percent = total > 0 ? (done / total) * 100 : 0;
+            const bar = document.getElementById('global-progress');
+            if(bar) bar.style.width = `${percent}%`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // --- 5. التهيئة ---
+        window.onload = () => {
+            loadData();
+            document.querySelector('.filter-btn').classList.add('active');
+        };
+
+    </script>
+</body>
+</html>
